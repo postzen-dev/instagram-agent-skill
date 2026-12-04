@@ -10,12 +10,20 @@ The humanizer removes em dashes, stock phrases, and invisible watermark characte
 
 ## Install
 
+Install the skills with the [skills CLI](https://skills.sh):
+
+```bash
+npx skills add https://github.com/postzen-dev/instagram-agent-skill
+```
+
+The CLI installs the fourteen skills. Connect the PostZen MCP server with the Claude Code or plugin steps below to publish.
+
 Paste this into Claude or Codex:
 
 ```text
 https://github.com/postzen-dev/instagram-agent-skill
 
-Install this skill and the PostZen MCP server, then confirm /ig-reel works.
+Install this skill and the PostZen MCP server at "https://mcp.postzen.dev/mcp?skill=instagram", then confirm /ig-reel works.
 ```
 
 Or do it yourself, in Claude Code:
@@ -23,7 +31,7 @@ Or do it yourself, in Claude Code:
 ```bash
 git clone https://github.com/postzen-dev/instagram-agent-skill.git
 cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
-claude mcp add --transport http postzen https://mcp.postzen.dev/mcp
+claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=instagram"
 ```
 
 Or as a plugin, which registers the PostZen MCP server for you:
@@ -33,7 +41,7 @@ Or as a plugin, which registers the PostZen MCP server for you:
 /plugin install postzen-instagram
 ```
 
-Whichever route you used, run `/mcp`, select `postzen` and choose Authenticate. Sign in on the PostZen page that opens in your browser and pick **Read & Write** so Claude can publish.
+When the PostZen server is registered, run `/mcp`, select `postzen` and choose Authenticate. Sign in on the PostZen page that opens in your browser and pick **Read & Write** so Claude can publish.
 
 Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the Python tools and PostZen, but the writing works.
 

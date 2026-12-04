@@ -27,13 +27,13 @@ Look for the PostZen MCP tools in this session: `listAccounts`, `createPost`,
 not, the user has three ways in:
 
 1. **Plugin install.** The plugin ships `.mcp.json`, which registers the
-   `postzen` server at `https://mcp.postzen.dev/mcp`. Run `/mcp`, pick
-   `postzen`, then Authenticate.
+   `postzen` server at `https://mcp.postzen.dev/mcp?skill=instagram`. Run
+   `/mcp`, pick `postzen`, then Authenticate.
 2. **Manual skills copy.** Add the server first:
-   `claude mcp add --transport http postzen https://mcp.postzen.dev/mcp`,
+   `claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=instagram"`,
    then `/mcp`, `postzen`, Authenticate.
 3. **An API key instead of OAuth.** If the user already has a PostZen key:
-   `claude mcp add --transport http postzen https://mcp.postzen.dev/mcp --header "Authorization: Bearer pzn_live_..."`.
+   `claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=instagram" --header "Authorization: Bearer pzn_live_..."`.
    Never ask for the key in chat and never paste it into a file you write.
 
 Authenticate opens the browser at `app.postzen.dev/connect/mcp`. The user signs

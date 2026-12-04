@@ -2,7 +2,7 @@
   "mcpServers": {
     "postzen": {
       "type": "http",
-      "url": "https://mcp.postzen.dev/mcp"
+      "url": "https://mcp.postzen.dev/mcp?skill=instagram"
     }
   }
 }
