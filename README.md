@@ -37,6 +37,12 @@ claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=insta
 Or as a plugin, which registers the PostZen MCP server for you:
 
 ```text
+/plugin install postzen-instagram --marketplace postzen-dev/instagram-agent-skill
+```
+
+That one-step install needs Claude Code 2.1.275 or later. On older versions, add the marketplace first:
+
+```text
 /plugin marketplace add postzen-dev/instagram-agent-skill
 /plugin install postzen-instagram
 ```
