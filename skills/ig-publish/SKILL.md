@@ -156,6 +156,12 @@ fails. The keys that exist:
 | `userTags` | `[{ username, x, y }]`, x and y between 0 and 1 | **feed only**. A validation error on carousels, ignored on reels and stories |
 | `firstComment` | up to 2,200 characters | posted after publish, best effort: if it fails, the post still stands and nobody is told. Check it in the app |
 | `shareToFeed` | boolean, default `true` | reels only |
+| `trialParams` | `{ graduationStrategy: "MANUAL" \| "SS_PERFORMANCE" }` | reels only, a validation error on any other `postType`. A trial reel goes to non-followers first; `MANUAL` means the user graduates it in the app, `SS_PERFORMANCE` lets Instagram graduate it if it does well. Eligible public professional accounts only; others fail at publish |
+| `isAiGenerated` | boolean, default `false` | Instagram's "AI info" label. Feed, reel, story and carousel (once on the target, not per item). Set at creation only: it cannot be added after publishing |
+
+If the media is AI-generated or AI-edited (an AI clone, AI video or images),
+send `isAiGenerated: true` and show it in the Step 5 block. If you cannot
+tell whether it is, ask.
 
 What each `postType` needs:
 
@@ -311,7 +317,7 @@ Say so when asked rather than attempting a workaround:
 
 - Reel cover image or thumbnail choice. Instagram picks a frame; the user
   changes it in the app after publishing.
-- Audio or music selection, trial reels, going live.
+- Audio or music selection, going live.
 - Location tags, product tags, alt text. Alt text is added in the app after
   publishing, and it is worth the 20 seconds.
 - User tags anywhere but single-image feed posts.
