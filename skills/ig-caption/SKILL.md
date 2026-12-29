@@ -118,7 +118,7 @@ search:     "client proposals" in line 3, "agency pricing" in line 5
 linter:     READY
 ```
 
-Nothing is posted by this skill. If the PostZen MCP tools are in this session
+Nothing is posted by this skill. If the PostZen plugin tools are in this session
 and the media is ready, offer `/ig-publish`: the caption goes in as
 `content`, hashtags included, and the first comment goes in
 `settings.firstComment`. The user confirms the whole post there, with the

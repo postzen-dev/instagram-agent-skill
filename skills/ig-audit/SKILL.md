@@ -29,7 +29,7 @@ hook formula each post used.
 
 ### Pulling it yourself through PostZen
 
-If the PostZen MCP tools are in this session, most of the numbers come from
+If the PostZen plugin tools are in this session, most of the numbers come from
 there and the user only screenshots what the API does not carry.
 
 1. `listAccounts({ platform: "instagram" })` for the account `_id`.

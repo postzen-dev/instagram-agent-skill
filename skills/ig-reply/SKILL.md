@@ -22,7 +22,7 @@ writes.
 The user pastes the comments, ideally with handles. Screenshots are fine. Do
 not scrape the thread with a browser tool.
 
-Or, if the PostZen MCP tools are in this session, fetch them:
+Or, if the PostZen plugin tools are in this session, fetch them:
 
 1. `listAccounts({ platform: "instagram" })` and take the account's `_id`.
 2. Find the post. The comment tools want the **Instagram media id**, not a

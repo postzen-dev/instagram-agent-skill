@@ -10,31 +10,26 @@ The humanizer removes em dashes, stock phrases, and invisible watermark characte
 
 ## Install
 
-Install the skills with the [skills CLI](https://skills.sh):
+To publish or schedule posts, open the official [PostZen connector for Claude](https://claude.ai/directory/mcp-postzen-dev) or [PostZen plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac07a221a0881918b403530f3177912). Add it if prompted, select **Connect**, sign in to PostZen and choose **Read & Write** to publish. If PostZen is already connected, skip this step.
+
+The writing skills work on their own. To install the full pack in Claude Code or Codex, paste this prompt into your assistant.
+
+```text
+https://github.com/postzen-dev/instagram-agent-skill
+
+Install these skills, then confirm /ig-reel works.
+```
+
+<details>
+<summary>Other ways to install the skills</summary>
+
+With the [skills CLI](https://skills.sh)
 
 ```bash
 npx skills add https://github.com/postzen-dev/instagram-agent-skill
 ```
 
-The CLI installs the fourteen skills. Connect the PostZen MCP server with the Claude Code or plugin steps below to publish.
-
-Paste this into Claude or Codex:
-
-```text
-https://github.com/postzen-dev/instagram-agent-skill
-
-Install this skill and the PostZen MCP server at "https://mcp.postzen.dev/mcp?skill=instagram", then confirm /ig-reel works.
-```
-
-Or do it yourself, in Claude Code:
-
-```bash
-git clone https://github.com/postzen-dev/instagram-agent-skill.git
-cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/
-claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=instagram"
-```
-
-Or as a plugin, which registers the PostZen MCP server for you:
+As a Claude Code plugin
 
 ```text
 /plugin install postzen-instagram --marketplace postzen-dev/instagram-agent-skill
@@ -47,9 +42,9 @@ That one-step install needs Claude Code 2.1.275 or later. On older versions, add
 /plugin install postzen-instagram
 ```
 
-When the PostZen server is registered, run `/mcp`, select `postzen` and choose Authenticate. Sign in on the PostZen page that opens in your browser and pick **Read & Write** so Claude can publish.
+To install by hand, copy the folders in `skills/` to `~/.claude/skills/` or your project's `.claude/skills/`. In a chat, paste a single `SKILL.md` to use its writing instructions. This won't install the Python tools.
 
-Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the Python tools and PostZen, but the writing works.
+</details>
 
 ### Connect Instagram
 
@@ -210,7 +205,7 @@ SWIPE FILE  ·  4 reels  ·  4 accounts  ·  baseline: account median
 
 ## PostZen integration
 
-PostZen is a social media API with a hosted MCP server. It handles the Meta developer app, app review, and tokens. Claude can use the official Content Publishing API without you setting those up.
+The official PostZen plugin handles the Meta developer app, app review, and tokens. Claude can use the official Content Publishing API without you setting those up.
 
 With PostZen, the skills can:
 
@@ -262,7 +257,6 @@ Open an issue if you rerun the test on a larger or cleaner corpus and get differ
 ## Files
 
 ```text
-.mcp.json                          registers the PostZen MCP server for the plugin
 skills/ig-publish/SKILL.md         the only skill that touches Instagram
 skills/ig-reel/hooks.json          26 hook formulas: template, example, on-screen line,
                                    what it is for, how it gets ruined, and a match regex

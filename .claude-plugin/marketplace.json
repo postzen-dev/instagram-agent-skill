@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "postzen-instagram",
-      "description": "Fourteen Claude skills that run an Instagram account: a scored hook panel, a viral research skill, a caption linter, a humanizer, and publishing, comment replies, comment-to-DM automations and analytics through the PostZen MCP server. Nothing is posted until you say yes.",
+      "description": "Fourteen Claude skills that run an Instagram account: a scored hook panel, a viral research skill, a caption linter, a humanizer, and publishing, comment replies, comment-to-DM automations and analytics through the official PostZen plugin. Nothing is posted until you say yes.",
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/postzen-dev/instagram-agent-skill"

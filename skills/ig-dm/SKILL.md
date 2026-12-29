@@ -72,7 +72,7 @@ restricted account.
 
 ### Making it an automation through PostZen
 
-If the PostZen MCP tools are in this session, the keyword delivery does not
+If the PostZen plugin tools are in this session, the keyword delivery does not
 have to be sent by hand. `createCommentAutomation` watches the comments on a
 post (or the whole account) and sends the DM for each matching comment, using
 Meta's one private reply per comment. Write the message as above, then build

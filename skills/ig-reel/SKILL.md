@@ -104,7 +104,7 @@ hook formula used and the first line, so `/ig-audit` has a history later:
 `/ig-publish` adds the PostZen post id and the permalink to the same line
 when the reel goes out.
 
-Once the video exists, there are two ways out. If the PostZen MCP tools are
+Once the video exists, there are two ways out. If the PostZen plugin tools are
 in this session (`listAccounts`, `createPost`), offer `/ig-publish`: it takes
 the file, the caption from `/ig-caption`, `postType: "reel"`, and publishes,
 schedules or queues it after one more explicit yes to the exact caption,

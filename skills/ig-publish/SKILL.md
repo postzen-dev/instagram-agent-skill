@@ -2,7 +2,7 @@
 name: ig-publish
 description: >-
   Publish, schedule or queue a finished Instagram post (feed, reel, carousel
-  or story) through the PostZen MCP tools, verify it actually went out, and
+  or story) through the PostZen plugin tools, verify it actually went out, and
   log it. Use when the user says "post it", "publish this", "schedule it for
   Tuesday", "put it in the queue", "connect my Instagram", or when another
   skill in this pack has a copy-ready block and the user wants it posted
@@ -22,30 +22,20 @@ not a failure, it is how the pack worked before PostZen existed.
 
 ## Step 0: is PostZen connected?
 
-Look for the PostZen MCP tools in this session: `listAccounts`, `createPost`,
-`createMediaPresign`. If they are there, PostZen is connected. If they are
-not, the user has three ways in:
-
-1. **Plugin install.** The plugin ships `.mcp.json`, which registers the
-   `postzen` server at `https://mcp.postzen.dev/mcp?skill=instagram`. Run
-   `/mcp`, pick `postzen`, then Authenticate.
-2. **Manual skills copy.** Add the server first:
-   `claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=instagram"`,
-   then `/mcp`, `postzen`, Authenticate.
-3. **An API key instead of OAuth.** If the user already has a PostZen key:
-   `claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=instagram" --header "Authorization: Bearer pzn_live_..."`.
-   Never ask for the key in chat and never paste it into a file you write.
-
-Authenticate opens the browser at `app.postzen.dev/connect/mcp`. The user signs
-in to PostZen there, nothing is typed into Claude. Two choices on that screen:
+Check for the PostZen plugin tools `listAccounts`, `createPost` and
+`createMediaPresign`. If they are missing, give the user the official
+[PostZen connector for Claude](https://claude.ai/directory/mcp-postzen-dev) or
+[PostZen plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac07a221a0881918b403530f3177912).
+Ask them to add it if prompted, select **Connect**, sign in to PostZen and approve access.
+Never ask for passwords or API keys in chat. If needed, start a new session
+after connecting and check the tools again before continuing.
 
 - **Read & Write or Read Only.** Publishing, replying and automations all
   need Read & Write. Read Only is for `/ig-audit`.
 - **Profile access.** All profiles, or selected ones.
 
-Approval mints an API key named `MCP: <client name>`, revocable at
-`app.postzen.dev/api-keys`. The consent screen expires after 10 minutes, so
-if the user wandered off, run `/mcp` again.
+If approval expires after 10 minutes, reopen the listing and select
+**Connect** again. The user can revoke access in [Connected apps](https://app.postzen.dev/settings/connected-apps).
 
 **Connecting the Instagram account.** PostZen needs an Instagram **Business
 or Creator** account. Personal accounts cannot connect. No Facebook Page is
@@ -106,7 +96,7 @@ createMediaPresign({ filename: "reel.mp4", contentType: "video/mp4", size: 48213
 ```
 
 returns `uploadUrl`, `publicUrl`, `key`, `type`. Then the bytes go up with a
-plain HTTP PUT, which the MCP cannot do, so run it in the shell:
+plain HTTP PUT, which the plugin cannot do, so run it in the shell:
 
 ```bash
 curl -X PUT --upload-file reel.mp4 -H "Content-Type: video/mp4" "<uploadUrl>"

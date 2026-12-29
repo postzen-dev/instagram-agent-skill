@@ -89,7 +89,7 @@ user will shoot none of them.
 
 ## Scheduling the week through PostZen
 
-When the posts are shot and cut and the PostZen MCP tools are in this session,
+When the posts are shot and cut and the PostZen plugin tools are in this session,
 offer to schedule the week through `/ig-publish`. Two ways to place them:
 
 - **Explicit times.** Each post gets its own `scheduledFor` with the user's

@@ -66,7 +66,7 @@ Anchor times to the audience's timezone, not the user's, if those differ.
 
 ### With PostZen connected
 
-If the PostZen MCP tools are in this session, the "when" column stops being a
+If the PostZen plugin tools are in this session, the "when" column stops being a
 guess about the audience and becomes the account's own history:
 
 - `getBestTimeToPost({ platform: "instagram", accountId })` buckets the
